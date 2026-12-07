@@ -32,7 +32,6 @@ omarchy install browser brave-origin
 omarchy default browser brave-origin
 
 # imv for images only, leaving video/audio to Omarchy's Omaview
-omarchy pkg add imv
 IMV=/usr/share/applications/imv-dir.desktop
 if [[ -f "$IMV" ]]; then
   for mime in $(grep -oP '(?<=^MimeType=).*' "$IMV" | tr ';' '\n' | grep '^image/' || true); do
