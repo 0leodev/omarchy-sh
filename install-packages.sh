@@ -9,7 +9,6 @@ omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 # Packages
 omarchy install flatpak
 omarchy install editor vscode
-omarchy install dictation voxtype
 omarchy install browser brave-origin
 
 # AI agents
@@ -18,6 +17,7 @@ omarchy install ai cli kilo
 omarchy install ai cli opencode
 
 # Set defaults
+voxtype setup omarchy
 omarchy install terminal ghostty # installs and sets the default terminal
 omarchy default browser brave-origin
 omarchy default agent --select opencode # --select sets opencode as default without launching the interactive prompt
