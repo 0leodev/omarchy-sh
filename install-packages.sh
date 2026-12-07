@@ -4,10 +4,7 @@ set -euo pipefail
 omarchy update -y
 
 # Official repo packages
-omarchy pkg add flatpak omarchy-fish
-
-# AUR packages
-# omarchy pkg aur add ...
+omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
 # Curated apps: installs the package plus Omarchy theme/defaults/services
 omarchy install editor vscode
