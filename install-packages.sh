@@ -17,10 +17,14 @@ omarchy install ai cli kilo
 omarchy install ai cli opencode
 
 # Set defaults
-voxtype setup omarchy
 omarchy install terminal ghostty # installs and sets the default terminal
 omarchy default browser brave-origin
-omarchy default agent --select opencode # --select sets opencode as default without launching the interactive prompt
+omarchy default agent opencode
+
+# Setup Voxtype (model download + systemd service + Omarchy integration)
+voxtype setup --download --no-post-install
+voxtype setup systemd
+voxtype setup omarchy  # Links Voxtype into Omarchy's plugin system
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
