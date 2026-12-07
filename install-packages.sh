@@ -6,7 +6,7 @@ omarchy update -y
 # Official repo packages
 omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
-# Curated apps: installs the package plus Omarchy theme/defaults/services
+# Packages plus Omarchy theme/defaults/services
 omarchy install editor vscode
 omarchy install dictation voxtype
 omarchy install terminal ghostty # installs and sets the default terminal
