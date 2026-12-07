@@ -7,7 +7,7 @@ omarchy update -y
 omarchy pkg add flatpak omarchy-fish
 
 # AUR packages
-omarchy pkg aur add brave-origin-beta-bin
+# omarchy pkg aur add ...
 
 # Curated apps: installs the package plus Omarchy theme/defaults/services
 omarchy install editor vscode
@@ -25,10 +25,9 @@ if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
   sudo chsh -s /usr/bin/fish "$USER"
 fi
 
-# Brave Origin beta as default browser
-if [[ -f /usr/share/applications/brave-origin-beta.desktop ]]; then
-  xdg-settings set default-web-browser brave-origin-beta.desktop || true
-fi
+# Brave Origin as default browser
+omarchy install browser brave-origin
+omarchy default browser brave-origin
 
 # imv for images only, leaving video/audio to Omarchy's Omaview
 omarchy pkg add imv
