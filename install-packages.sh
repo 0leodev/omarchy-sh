@@ -22,7 +22,7 @@ omarchy default browser brave-origin
 omarchy default agent opencode
 
 # Setup Voxtype (model download + systemd service + Omarchy integration)
-voxtype setup --download --no-post-install
+voxtype setup --download --no-post-install # downloads default Whisper base.en model
 voxtype setup systemd
 voxtype setup omarchy  # Links Voxtype into Omarchy's plugin system
 
