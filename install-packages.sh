@@ -10,9 +10,9 @@ omarchy pkg add flatpak omarchy-fish
 omarchy pkg aur add brave-origin-beta-bin
 
 # Curated apps: installs the package plus Omarchy theme/defaults/services
-omarchy pkg present visual-studio-code-bin || omarchy install editor vscode
-omarchy pkg present kilocode-cli || omarchy install ai cli kilo
-omarchy pkg present voxtype-bin || omarchy install dictation voxtype
+omarchy install editor vscode
+omarchy install ai cli kilo
+omarchy install dictation voxtype
 omarchy install terminal ghostty   # installs and sets the default terminal
 
 # Flathub remote, system-wide
