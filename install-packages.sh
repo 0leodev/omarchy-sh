@@ -7,6 +7,7 @@ omarchy update -y
 omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
 # Packages plus Omarchy theme/defaults/services
+omarchy install flatpak
 omarchy install editor vscode
 omarchy install dictation voxtype
 omarchy install terminal ghostty # installs and sets the default terminal
@@ -20,9 +21,6 @@ omarchy default agent --select opencode # opencode as default
 # Brave Origin as default browser
 omarchy install browser brave-origin
 omarchy default browser brave-origin
-
-# Flathub remote, system-wide
-omarchy install flatpak
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
