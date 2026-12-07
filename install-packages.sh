@@ -31,7 +31,6 @@ if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
   sudo chsh -s /usr/bin/fish "$USER"
 fi
 
-
 # imv for images only, leaving video/audio to Omarchy's Omaview
 IMV=/usr/share/applications/imv-dir.desktop
 if [[ -f "$IMV" ]]; then
