@@ -22,9 +22,7 @@ omarchy install browser brave-origin
 omarchy default browser brave-origin
 
 # Flathub remote, system-wide
-if ! flatpak remotes --system | grep -q flathub; then
-  sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-fi
+omarchy install flatpak
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
