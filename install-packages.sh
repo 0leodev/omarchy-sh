@@ -8,9 +8,14 @@ omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
 # Curated apps: installs the package plus Omarchy theme/defaults/services
 omarchy install editor vscode
-omarchy install ai cli kilo
 omarchy install dictation voxtype
-omarchy install terminal ghostty   # installs and sets the default terminal
+omarchy install terminal ghostty # installs and sets the default terminal
+
+# AI agents
+omarchy install ai cli kilo
+omarchy install ai cli agy
+omarchy install ai cli opencode
+omarchy default agent --select opencode # opencode as default
 
 # Flathub remote, system-wide
 if ! flatpak remotes --system | grep -q flathub; then
