@@ -6,7 +6,7 @@ omarchy update -y
 # Official repo packages
 omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
-# Packages
+# Integrated installs
 omarchy install flatpak
 omarchy install editor vscode
 omarchy install browser brave-origin
