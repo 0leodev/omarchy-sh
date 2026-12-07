@@ -1,61 +1,42 @@
-#!/bin/bash 
+#!/bin/bash
 set -euo pipefail
 
-# Custom packages 
-REPO_PKGS=(flatpak omarchy-fish)
-AUR_PKGS=(visual-studio-code-bin brave-origin-beta-bin voxtype-bin kilo-bin)
-
-# Sync package databases first
-echo "==> Syncing package databases"
 omarchy update -y
 
-# Install Arch's official repo packages
-echo "==> Installing repo packages: ${REPO_PKGS[*]}"
-omarchy pkg add "${REPO_PKGS[@]}"
+# Official repo packages
+omarchy pkg add flatpak omarchy-fish
 
-# Install AUR packages
-echo "==> Installing AUR packages: ${AUR_PKGS[*]}"
-omarchy pkg aur add "${AUR_PKGS[@]}"
+# AUR packages
+omarchy pkg aur add brave-origin-beta-bin
 
-# Add Flathub remote
-if ! flatpak remotes | grep -q flathub; then
-  echo "==> Adding Flathub remote"
-  sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+# Curated apps: installs the package plus Omarchy theme/defaults/services
+omarchy pkg present visual-studio-code-bin || omarchy install editor vscode
+omarchy pkg present kilocode-cli || omarchy install ai cli kilo
+omarchy pkg present voxtype-bin || omarchy install dictation voxtype
+omarchy install terminal ghostty   # installs and sets the default terminal
+
+# Flathub remote, system-wide
+if ! flatpak remotes --system | grep -q flathub; then
+  sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 fi
 
-# Voxtype: download model + start daemon, so the DEL keybinding works
-echo "==> Setting up voxtype"
-if [[ -n "$(command -v voxtype)" ]]; then
-  voxtype setup --download --model base.en
-  omarchy pkg add wtype
-  systemctl --user enable --now voxtype.service
-fi
-
-echo "==> Install & set Ghostty as default"
-omarchy install terminal ghostty
-
-echo "==> Set Fish as default"
-if [[ "$SHELL" != "/usr/bin/fish" ]]; then
-  echo "==> Switching default shell to fish"
+# Fish as login shell
+if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
   sudo chsh -s /usr/bin/fish "$USER"
 fi
 
-echo "==> Set Brave Origin as default"
-BRAVE_DESKTOP="brave-origin-beta.desktop"
-if [[ -f "/usr/share/applications/$BRAVE_DESKTOP" ]]; then
-    xdg-settings set default-web-browser "$BRAVE_DESKTOP" || true
-    xdg-mime default "$BRAVE_DESKTOP" x-scheme-handler/http || true
-    xdg-mime default "$BRAVE_DESKTOP" x-scheme-handler/https || true
+# Brave Origin beta as default browser
+if [[ -f /usr/share/applications/brave-origin-beta.desktop ]]; then
+  xdg-settings set default-web-browser brave-origin-beta.desktop || true
 fi
 
-echo "==> Set imv-dir as default image viewer"
-IMV_DESKTOP="/usr/share/applications/imv-dir.desktop"
-if [[ -f "$IMV_DESKTOP" ]]; then
-    MIMES=$(grep -oP '(?<=^MimeType=).*' "$IMV_DESKTOP" | tr ';' ' ')
-    for mime in $MIMES; do
-        xdg-mime default imv-dir.desktop "$mime" || true
-    done
+# imv for images only, leaving video/audio to Omarchy's Omaview
+omarchy pkg add imv
+IMV=/usr/share/applications/imv-dir.desktop
+if [[ -f "$IMV" ]]; then
+  for mime in $(grep -oP '(?<=^MimeType=).*' "$IMV" | tr ';' '\n' | grep '^image/' || true); do
+    xdg-mime default imv-dir.desktop "$mime" || true
+  done
 fi
 
-echo "==> Done. All personal packages installed."
-echo "Log out and back in (or start a new session)."
+echo "Done. Log out and back in for the fish shell."
