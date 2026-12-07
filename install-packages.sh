@@ -20,7 +20,7 @@ omarchy install ai cli opencode
 # Set defaults
 omarchy install terminal ghostty # installs and sets the default terminal
 omarchy default browser brave-origin
-omarchy default agent --select opencode # --select sets opencode as default without launching it (keeps script non-interactive)
+omarchy default agent --select opencode # --select sets opencode as default without launching the interactive prompt
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
