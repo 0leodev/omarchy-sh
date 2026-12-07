@@ -6,21 +6,21 @@ omarchy update -y
 # Official repo packages
 omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
-# Packages plus Omarchy theme/defaults/services
+# Packages
 omarchy install flatpak
 omarchy install editor vscode
 omarchy install dictation voxtype
-omarchy install terminal ghostty # installs and sets the default terminal
+omarchy install browser brave-origin
 
 # AI agents
-omarchy install ai cli kilo
 omarchy install ai cli agy
+omarchy install ai cli kilo
 omarchy install ai cli opencode
-omarchy default agent --select opencode # opencode as default
 
-# Brave Origin as default browser
-omarchy install browser brave-origin
+# Set defaults
+omarchy install terminal ghostty # installs and sets the default terminal
 omarchy default browser brave-origin
+omarchy default agent --select opencode # --select sets opencode as default without launching it (keeps script non-interactive)
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
