@@ -17,6 +17,10 @@ omarchy install ai cli agy
 omarchy install ai cli opencode
 omarchy default agent --select opencode # opencode as default
 
+# Brave Origin as default browser
+omarchy install browser brave-origin
+omarchy default browser brave-origin
+
 # Flathub remote, system-wide
 if ! flatpak remotes --system | grep -q flathub; then
   sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -27,9 +31,6 @@ if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
   sudo chsh -s /usr/bin/fish "$USER"
 fi
 
-# Brave Origin as default browser
-omarchy install browser brave-origin
-omarchy default browser brave-origin
 
 # imv for images only, leaving video/audio to Omarchy's Omaview
 IMV=/usr/share/applications/imv-dir.desktop
