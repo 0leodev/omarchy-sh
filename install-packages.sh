@@ -7,7 +7,6 @@ omarchy update -y
 omarchy pkg add flatpak omarchy-fish wtype voxtype-bin imv
 
 # Integrated installs
-omarchy install flatpak
 omarchy install editor vscode
 omarchy install browser brave-origin
 
@@ -28,7 +27,14 @@ voxtype setup omarchy  # Links Voxtype into Omarchy's plugin system
 
 # Fish as login shell
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/fish" ]]; then
+  echo "==> Setting Fish as default"
   sudo chsh -s /usr/bin/fish "$USER"
+fi
+
+# Add Flathub remote
+if ! flatpak remotes | grep -q flathub; then
+  echo "==> Adding Flathub remote"
+  sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 fi
 
 # imv for images only, leaving video/audio to Omarchy's Omaview
